@@ -9,7 +9,7 @@
   <!--
     MCS RESIDENTIAL — Google Ads landing page (separate from the main site).
     Hosting: GitHub Pages (name this file index.html at the repo root).
-    Form delivery: FormSubmit.co -> construction@ybf.services
+    Form delivery: FormSubmit.co via aliased endpoint (destination email hidden from page source).
     On submit, visitors are redirected to thank-you.html (the _next field).
     Photo uploads are OPTIONAL and never block a submission.
 
@@ -19,15 +19,10 @@
       3. Honeypot #2: website_url (off-screen trap)
       4. Time trap: rejects submissions under 4 seconds
       5. URL/keyword filter on description field + FormSubmit _blacklist
-
-    TODO after first live submission:
-      - FormSubmit will email construction@ybf.services an activation link
-      - That email also contains an ALIAS URL: https://formsubmit.co/el/XXXXXX
-      - Replace the form action URL below with the alias to hide the email from page source
+      + Email hidden: form posts to an aliased FormSubmit endpoint, not a naked email address.
   -->
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script>
     tailwind.config = {
       theme: {
@@ -285,7 +280,7 @@
         <p class="mt-3 text-muted text-lg">Tell us about your project. We reply within 24 hours &mdash; no site visit required.</p>
       </div>
 
-      <form action="https://formsubmit.co/construction@ybf.services"
+      <form action="https://formsubmit.co/4e3deddf243c73990bdfe365f25a35df"
             method="POST"
             enctype="multipart/form-data"
             id="mcs-estimate-form"
@@ -387,17 +382,6 @@
           <p class="text-xs text-muted mt-1">Photos help us quote faster, but they&rsquo;re not required. Please keep total uploads under about 10&nbsp;MB.</p>
         </div>
 
-        <!-- =========================================================
-             SECURITY LAYER 5: Cloudflare Turnstile widget
-             Replace TURNSTILE_SITEKEY_PLACEHOLDER with your real site key
-             from dash.cloudflare.com > Turnstile > your site.
-             ========================================================= -->
-        <div class="flex justify-center">
-          <div class="cf-turnstile"
-               data-sitekey="TURNSTILE_SITEKEY_PLACEHOLDER"
-               data-theme="light"></div>
-        </div>
-
         <button type="submit"
                 class="w-full bg-yellow text-ink font-extrabold text-lg rounded-lg px-6 py-4 hover:bg-yellow-dark transition-colors">
           Submit My Free Estimate Request
@@ -449,7 +433,7 @@
     })();
   </script>
 
-  <!-- ============ SECURITY LAYER 6: Client-side form gatekeeper ============ -->
+  <!-- ============ SECURITY LAYER 5: Client-side form gatekeeper (URL/link filter + honeypot + time trap enforcement) ============ -->
   <!--
     Runs on submit:
       - Checks honeypot #2 (website_url) is empty
